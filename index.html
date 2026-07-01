@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>基本五味（Five Basic Tastes）研究まとめ</title>
+  <style>
+    :root {
+      --sweet:  #e91e8c;
+      --sour:   #f5a623;
+      --salty:  #4a90d9;
+      --bitter: #7b5ea7;
+      --umami:  #2ecc71;
+      --bg:     #f8f9fa;
+      --card:   #ffffff;
+      --text:   #333333;
+      --sub:    #666666;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      color: #fff;
+      text-align: center;
+      padding: 3rem 1rem 2.5rem;
+    }
+    header h1 { font-size: 2rem; letter-spacing: .05em; margin-bottom: .5rem; }
+    header p  { font-size: 1rem; color: #aac4e0; }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: .5rem;
+      padding: 1rem;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav a {
+      text-decoration: none;
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      font-size: .9rem;
+      font-weight: bold;
+      color: #fff;
+      transition: opacity .2s;
+    }
+    nav a:hover { opacity: .8; }
+    nav a.sweet  { background: var(--sweet); }
+    nav a.sour   { background: var(--sour);  }
+    nav a.salty  { background: var(--salty); }
+    nav a.bitter { background: var(--bitter);}
+    nav a.umami  { background: var(--umami); }
+    nav a.common { background: #555; }
+
+    main { max-width: 960px; margin: 2rem auto; padding: 0 1rem 4rem; }
+
+    .intro-box {
+      background: #fff;
+      border-left: 6px solid #0f3460;
+      border-radius: 8px;
+      padding: 1.5rem 1.8rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    }
+    .intro-box h2 { font-size: 1.2rem; margin-bottom: .6rem; color: #0f3460; }
+
+    .taste-card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,.08);
+      margin-bottom: 2.5rem;
+      overflow: hidden;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.2rem 1.8rem;
+      color: #fff;
+    }
+    .card-header .emoji { font-size: 2rem; }
+    .card-header h2 { font-size: 1.4rem; }
+    .card-header .sub { font-size: .9rem; opacity: .85; }
+
+    .sweet  .card-header { background: var(--sweet); }
+    .sour   .card-header { background: var(--sour);  }
+    .salty  .card-header { background: var(--salty); }
+    .bitter .card-header { background: var(--bitter);}
+    .umami  .card-header { background: var(--umami); }
+    .common-card .card-header { background: #34495e; }
+
+    .card-body { padding: 1.5rem 1.8rem; }
+    .section-label {
+      font-size: .75rem;
+      font-weight: bold;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--sub);
+      margin: 1.2rem 0 .4rem;
+    }
+    .section-label:first-child { margin-top: 0; }
+    p { margin-bottom: .5rem; }
+    ul { padding-left: 1.4rem; margin-bottom: .5rem; }
+    li { margin-bottom: .3rem; }
+
+    .ref-list { list-style: none; padding: 0; }
+    .ref-list li {
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: .8rem 1rem;
+      margin-bottom: .7rem;
+      background: #fafafa;
+    }
+    .ref-list li .paper-title { font-weight: bold; }
+    .ref-list li .paper-meta  { font-size: .85rem; color: var(--sub); margin-top: .2rem; }
+    .doi-link {
+      display: inline-block;
+      margin-top: .4rem;
+      font-size: .82rem;
+      color: #fff;
+      background: #0f3460;
+      padding: .15rem .6rem;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    .doi-link:hover { background: #1a5fa0; }
+
+    .signal-flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      align-items: center;
+      margin: .5rem 0;
+    }
+    .step {
+      background: #eef2ff;
+      border-radius: 6px;
+      padding: .25rem .7rem;
+      font-size: .85rem;
+      font-weight: bold;
+    }
+    .arrow { color: #aaa; font-size: 1.1rem; }
+
+    .cell-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: .5rem 0;
+      font-size: .9rem;
+    }
+    .cell-table th {
+      background: #34495e;
+      color: #fff;
+      padding: .5rem .8rem;
+      text-align: left;
+    }
+    .cell-table td {
+      padding: .5rem .8rem;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .cell-table tr:nth-child(even) td { background: #f5f7fa; }
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: .85rem;
+      color: var(--sub);
+      background: #fff;
+      border-top: 1px solid #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>基本五味（Five Basic Tastes）</h1>
+  <p>分子受容体から神経回路まで ― 論文に基づく研究まとめ</p>
+  <p style="margin-top:.5rem;font-size:.8rem;color:#7fa8c8;">食認知化学 第12回デモ資料 ／ 2026年7月</p>
+</header>
+
+<nav>
+  <a href="#sweet"  class="sweet" >甘味</a>
+  <a href="#sour"   class="sour"  >酸味</a>
+  <a href="#salty"  class="salty" >塩味</a>
+  <a href="#bitter" class="bitter">苦味</a>
+  <a href="#umami"  class="umami" >うま味</a>
+  <a href="#common" class="common">共通機構</a>
+</nav>
+
+<main>
+
+  <!-- イントロ -->
+  <div class="intro-box">
+    <h2>基本五味とは</h2>
+    <p>
+      ヒトが感知できる味覚の基本カテゴリは
+      <strong>甘味・酸味・塩味・苦味・うま味</strong> の5つとされる。
+      それぞれ固有の受容体タンパク質と細胞内シグナル経路をもち，
+      エネルギー源・電解質・毒物・アミノ酸といった栄養・危険情報を脳へ伝える。
+      20世紀末以降の分子生物学的手法により，各受容体の実体が急速に解明された。
+    </p>
+  </div>
+
+  <!-- ========== 甘味 ========== -->
+  <section id="sweet" class="taste-card sweet">
+    <div class="card-header">
+      <span class="emoji">🍬</span>
+      <div>
+        <h2>甘味（Sweet）</h2>
+        <div class="sub">糖質・エネルギー源の検出シグナル</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">生理的意義</div>
+      <p>炭水化物・糖質の存在を検出し，摂食行動を促進することでエネルギー確保に貢献する。進化的に保存された「接近」シグナル。</p>
+
+      <div class="section-label">受容体と分子メカニズム</div>
+      <p><strong>T1R2 + T1R3 ヘテロダイマー</strong>（GPCR / クラス C）が主受容体。</p>
+      <ul>
+        <li>リガンド：ショ糖・フルクトース・グルコース・アスパルテーム・サッカリン・ネオテームなど多様な甘味物質</li>
+        <li>T1R3 の Venus flytrap ドメインに糖が結合；人工甘味料は T1R2 の cysteine-rich domain に結合</li>
+      </ul>
+      <div class="section-label">細胞内シグナル伝達</div>
+      <div class="signal-flow">
+        <span class="step">T1R2/T1R3 活性化</span><span class="arrow">→</span>
+        <span class="step">Gα（gustducin）</span><span class="arrow">→</span>
+        <span class="step">PLCβ2</span><span class="arrow">→</span>
+        <span class="step">IP₃ → Ca²⁺ 放出</span><span class="arrow">→</span>
+        <span class="step">TRPM5 開口</span><span class="arrow">→</span>
+        <span class="step">ATP 放出（CALHM1/3）</span>
+      </div>
+
+      <div class="section-label">主要参考論文</div>
+      <ul class="ref-list">
+        <li>
+          <div class="paper-title">Mammalian sweet taste receptors</div>
+          <div class="paper-meta">Nelson G et al. <em>Cell</em>, 106(3), 381–390 (2001)</div>
+          <a class="doi-link" href="https://doi.org/10.1016/S0092-8674(01)00451-2" target="_blank">DOI: 10.1016/S0092-8674(01)00451-2</a>
+        </li>
+        <li>
+          <div class="paper-title">The receptors for mammalian sweet and umami taste</div>
+          <div class="paper-meta">Zhao GQ et al. <em>Cell</em>, 115(3), 255–266 (2003)</div>
+          <a class="doi-link" href="https://doi.org/10.1016/S0092-8674(03)00844-4" target="_blank">DOI: 10.1016/S0092-8674(03)00844-4</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 酸味 ========== -->
+  <section id="sour" class="taste-card sour">
+    <div class="card-header">
+      <span class="emoji">🍋</span>
+      <div>
+        <h2>酸味（Sour）</h2>
+        <div class="sub">酸・プロトン（H⁺）の検出シグナル</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">生理的意義</div>
+      <p>低 pH（H⁺ 過剰）の検出。腐敗食品・未熟果実を避けるための警告シグナルとして機能する。一方，適度な酸味は発酵食品への嗜好とも関連。</p>
+
+      <div class="section-label">受容体と分子メカニズム</div>
+      <p><strong>OTOP1（Otopetrin-1）プロトンチャネル</strong>が主要分子。</p>
+      <ul>
+        <li>H⁺ が直接 OTOP1 を活性化 → 細胞内 pH 低下 → 脱分極（III型味細胞）</li>
+        <li>補助的役割：PKD2L1 / PKD1L3 チャネル（酸応答性 TRP チャネル）</li>
+        <li>OTOP1 は内耳のオトコニア形成にも関与する多機能チャネル</li>
+      </ul>
+      <div class="section-label">細胞内シグナル伝達</div>
+      <div class="signal-flow">
+        <span class="step">H⁺ → OTOP1 活性化</span><span class="arrow">→</span>
+        <span class="step">細胞内 pH 低下</span><span class="arrow">→</span>
+        <span class="step">K⁺ チャネル抑制</span><span class="arrow">→</span>
+        <span class="step">脱分極</span><span class="arrow">→</span>
+        <span class="step">セロトニン放出（シナプス）</span>
+      </div>
+
+      <div class="section-label">主要参考論文</div>
+      <ul class="ref-list">
+        <li>
+          <div class="paper-title">Cellular and neural responses to sour stimuli require the proton channel Otop1</div>
+          <div class="paper-meta">Teng B et al. <em>Current Biology</em>, 29(21), 3647–3656 (2019)</div>
+          <a class="doi-link" href="https://doi.org/10.1016/j.cub.2019.08.042" target="_blank">DOI: 10.1016/j.cub.2019.08.042</a>
+        </li>
+        <li>
+          <div class="paper-title">An evolutionarily conserved gene family encodes proton-selective ion channels</div>
+          <div class="paper-meta">Tu YH et al. <em>Science</em>, 359(6379), 1047–1050 (2018)</div>
+          <a class="doi-link" href="https://doi.org/10.1126/science.aao3264" target="_blank">DOI: 10.1126/science.aao3264</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 塩味 ========== -->
+  <section id="salty" class="taste-card salty">
+    <div class="card-header">
+      <span class="emoji">🧂</span>
+      <div>
+        <h2>塩味（Salty）</h2>
+        <div class="sub">Na⁺ イオン・電解質の検出シグナル</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">生理的意義</div>
+      <p>ナトリウムイオン（Na⁺）の検出。電解質バランス維持に不可欠。低 Na⁺ 状態では塩味への嗜好が増大し，摂取行動を促す（恒常性維持）。</p>
+
+      <div class="section-label">受容体と分子メカニズム</div>
+      <p><strong>ENaC（上皮性 Na⁺ チャネル）</strong>によるアミロライド感受性経路が主体。</p>
+      <ul>
+        <li>Na⁺ が ENaC を通過 → I型味細胞の脱分極（低濃度 NaCl）</li>
+        <li>高濃度 NaCl：アミロライド非感受性経路（詳細未解明）</li>
+        <li>CALHM1/3 チャネルが ATP 非小胞放出を媒介</li>
+        <li>2020年代に TMEM16A / Ano1 の関与も報告</li>
+      </ul>
+      <div class="section-label">細胞内シグナル伝達</div>
+      <div class="signal-flow">
+        <span class="step">Na⁺ → ENaC 通過</span><span class="arrow">→</span>
+        <span class="step">I型細胞 脱分極</span><span class="arrow">→</span>
+        <span class="step">ATP 放出</span><span class="arrow">→</span>
+        <span class="step">P2X2/P2X3（求心性神経）</span>
+      </div>
+
+      <div class="section-label">主要参考論文</div>
+      <ul class="ref-list">
+        <li>
+          <div class="paper-title">The cells and peripheral representation of sodium taste in mice</div>
+          <div class="paper-meta">Chandrashekar J et al. <em>Nature</em>, 464(7286), 297–301 (2010)</div>
+          <a class="doi-link" href="https://doi.org/10.1038/nature08940" target="_blank">DOI: 10.1038/nature08940</a>
+        </li>
+        <li>
+          <div class="paper-title">A subset of taste cells, those with the largest caliber axons, selectively express ENaC alpha subunit and are activated by amiloride-sensitive Na+ taste stimuli</div>
+          <div class="paper-meta">Vandenbeuch A et al. <em>Journal of Neuroscience</em>, 28(21), 5657–5670 (2008)</div>
+          <a class="doi-link" href="https://doi.org/10.1523/JNEUROSCI.5561-07.2008" target="_blank">DOI: 10.1523/JNEUROSCI.5561-07.2008</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 苦味 ========== -->
+  <section id="bitter" class="taste-card bitter">
+    <div class="card-header">
+      <span class="emoji">🌿</span>
+      <div>
+        <h2>苦味（Bitter）</h2>
+        <div class="sub">毒物・有害物質の警告シグナル</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">生理的意義</div>
+      <p>植物由来アルカロイド等の有毒物質を検出し，拒絶・嘔吐反射を誘発する防御シグナル。苦味は進化的に「回避」行動と強く結びつく。</p>
+
+      <div class="section-label">受容体と分子メカニズム</div>
+      <p><strong>T2R（TAS2R）ファミリー</strong>—ヒトで約25種類の GPCR。</p>
+      <ul>
+        <li>縮退的コーディング：1つの T2R が複数の苦味物質を認識</li>
+        <li>T2R はすべて II型味細胞に共発現 → 「苦味」という単一カテゴリで統合</li>
+        <li>胃・腸・気道でも発現し，防御的反射（胃排出遅延など）に関与</li>
+      </ul>
+      <div class="section-label">細胞内シグナル伝達</div>
+      <div class="signal-flow">
+        <span class="step">T2R 活性化</span><span class="arrow">→</span>
+        <span class="step">Gα（gustducin）/ Gβγ</span><span class="arrow">→</span>
+        <span class="step">PLCβ2 → IP₃ → Ca²⁺</span><span class="arrow">→</span>
+        <span class="step">TRPM5</span><span class="arrow">→</span>
+        <span class="step">ATP 放出（CALHM1/3）</span>
+      </div>
+
+      <div class="section-label">主要参考論文</div>
+      <ul class="ref-list">
+        <li>
+          <div class="paper-title">A novel family of mammalian taste receptors</div>
+          <div class="paper-meta">Adler E et al. <em>Cell</em>, 100(6), 693–702 (2000)</div>
+          <a class="doi-link" href="https://doi.org/10.1016/S0092-8674(00)80705-1" target="_blank">DOI: 10.1016/S0092-8674(00)80705-1</a>
+        </li>
+        <li>
+          <div class="paper-title">T2Rs function as bitter taste receptors</div>
+          <div class="paper-meta">Chandrashekar J et al. <em>Cell</em>, 100(6), 703–711 (2000)</div>
+          <a class="doi-link" href="https://doi.org/10.1016/S0092-8674(00)80706-3" target="_blank">DOI: 10.1016/S0092-8674(00)80706-3</a>
+        </li>
+        <li>
+          <div class="paper-title">The molecular receptive ranges of human TAS2R bitter taste receptors</div>
+          <div class="paper-meta">Meyerhof W et al. <em>Chemical Senses</em>, 35(2), 157–170 (2010)</div>
+          <a class="doi-link" href="https://doi.org/10.1093/chemse/bjp092" target="_blank">DOI: 10.1093/chemse/bjp092</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== うま味 ========== -->
+  <section id="umami" class="taste-card umami">
+    <div class="card-header">
+      <span class="emoji">🍜</span>
+      <div>
+        <h2>うま味（Umami）</h2>
+        <div class="sub">アミノ酸・タンパク質の検出シグナル</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">発見の歴史</div>
+      <p>
+        1908年，<strong>池田菊苗</strong>（東京帝国大学）が昆布だしから L-グルタミン酸を単離し，
+        甘・酸・塩・苦に加わる<strong>第五の基本味「うま味」</strong>を提唱。
+        2000年代の分子生物学によりその受容体実体が確認された。
+      </p>
+
+      <div class="section-label">受容体と分子メカニズム</div>
+      <p><strong>T1R1 + T1R3 ヘテロダイマー</strong>（GPCR）が主受容体。</p>
+      <ul>
+        <li>L-グルタミン酸，IMP（イノシン酸），GMP（グアニル酸）に応答</li>
+        <li>IMP / GMP は T1R1 の結合部位を安定化 → グルタミン酸との<strong>相乗効果</strong>（昆布 + 鰹節だしの科学的根拠）</li>
+        <li>補助受容体：truncated mGluR1，truncated mGluR4（代謝型グルタミン酸受容体の変異体）も味細胞に発現</li>
+        <li>T1R3 は甘味受容体（T1R2/T1R3）とサブユニットを共有</li>
+      </ul>
+      <div class="section-label">細胞内シグナル伝達</div>
+      <div class="signal-flow">
+        <span class="step">T1R1/T1R3 活性化</span><span class="arrow">→</span>
+        <span class="step">Gα（gustducin）</span><span class="arrow">→</span>
+        <span class="step">PLCβ2 → Ca²⁺</span><span class="arrow">→</span>
+        <span class="step">TRPM5</span><span class="arrow">→</span>
+        <span class="step">ATP 放出</span>
+      </div>
+
+      <div class="section-label">主要参考論文</div>
+      <ul class="ref-list">
+        <li>
+          <div class="paper-title">New seasonings（池田菊苗 1908年論文 英語再録）</div>
+          <div class="paper-meta">Ikeda K. <em>Chemical Senses</em>, 27(9), 847–849 (2002)</div>
+          <a class="doi-link" href="https://doi.org/10.1093/chemse/27.9.847" target="_blank">DOI: 10.1093/chemse/27.9.847</a>
+        </li>
+        <li>
+          <div class="paper-title">An amino-acid taste receptor</div>
+          <div class="paper-meta">Nelson G et al. <em>Nature</em>, 416(6877), 199–202 (2002)</div>
+          <a class="doi-link" href="https://doi.org/10.1038/nature00709" target="_blank">DOI: 10.1038/nature00709</a>
+        </li>
+        <li>
+          <div class="paper-title">Human receptors for sweet and umami taste</div>
+          <div class="paper-meta">Li X et al. <em>PNAS</em>, 99(7), 4692–4696 (2002)</div>
+          <a class="doi-link" href="https://doi.org/10.1073/pnas.072090199" target="_blank">DOI: 10.1073/pnas.072090199</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ========== 共通機構 ========== -->
+  <section id="common" class="taste-card common-card">
+    <div class="card-header">
+      <span class="emoji">🧠</span>
+      <div>
+        <h2>共通のシグナル伝達・神経回路</h2>
+        <div class="sub">味細胞の種類と中枢処理</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div class="section-label">味細胞の分類</div>
+      <table class="cell-table">
+        <thead>
+          <tr><th>細胞型</th><th>主な分子</th><th>担当する味</th><th>神経伝達様式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>I型（支持細胞様）</td><td>ENaC，ROMK</td><td>塩味（低濃度 Na⁺）</td><td>ATP 非小胞放出（CALHM1/3）</td></tr>
+          <tr><td>II型（受容体細胞）</td><td>T1R，T2R，TRPM5</td><td>甘味・うま味・苦味</td><td>ATP 非小胞放出（CALHM1/3）</td></tr>
+          <tr><td>III型（プレシナプス細胞）</td><td>OTOP1，PKD2L1</td><td>酸味</td><td>シナプス小胞（セロトニン放出）</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-label">ATP を介した神経伝達</div>
+      <ul>
+        <li>II型・I型細胞は <strong>CALHM1/3 ヘミチャネル</strong> を介して ATP を非小胞性放出</li>
+        <li>ATP が求心性神経の <strong>P2X2 / P2X3 受容体</strong>を活性化</li>
+        <li>III型細胞はシナプスを介してセロトニン（5-HT）を放出 → II型細胞にも逆行性フィードバック</li>
+      </ul>
+
+      <div class="section-label">中枢処理経路</div>
+      <div class="signal-flow">
+        <span class="step">味細胞</span><span class="arrow">→</span>
+        <span class="step">VII / IX / X 神経</span><span class="arrow">→</span>
+        <span class="step">延髄孤束核（NTS）</span><span class="arrow">→</span>
+        <span class="step">視床腹後内側核（VPMpc）</span><span class="arrow">→</span>
+        <span class="step">一次味覚野（島皮質・前頭葉蓋部）</span>
+      </div>
+      <p style="margin-top:.5rem;">辺縁系（扁桃体・海馬）との連絡により，情動・記憶・食欲と統合される。</p>
+
+      <div class="section-label">主要レビュー論文</div>
+      <ul class="ref-list">
+        <li>
+          <div class="paper-title">Taste buds: cells, signals and synapses</div>
+          <div class="paper-meta">Roper SD & Chaudhari N. <em>Nature Reviews Neuroscience</em>, 18(8), 485–497 (2017)</div>
+          <a class="doi-link" href="https://doi.org/10.1038/nrn.2017.4" target="_blank">DOI: 10.1038/nrn.2017.4</a>
+        </li>
+        <li>
+          <div class="paper-title">The cell biology of taste</div>
+          <div class="paper-meta">Chaudhari N & Roper SD. <em>Journal of Cell Biology</em>, 190(3), 285–296 (2010)</div>
+          <a class="doi-link" href="https://doi.org/10.1083/jcb.201003144" target="_blank">DOI: 10.1083/jcb.201003144</a>
+        </li>
+        <li>
+          <div class="paper-title">The representation of taste quality in the mammalian nervous system</div>
+          <div class="paper-meta">Spector AC & Travers SP. <em>Behavioral and Cognitive Neuroscience Reviews</em>, 4(3), 143–191 (2005)</div>
+          <a class="doi-link" href="https://doi.org/10.1177/1534582305280031" target="_blank">DOI: 10.1177/1534582305280031</a>
+        </li>
+        <li>
+          <div class="paper-title">CALHM1 ion channel mediates purinergic neurotransmission of sweet, bitter and umami tastes</div>
+          <div class="paper-meta">Taruno A et al. <em>Nature</em>, 495(7440), 223–226 (2013)</div>
+          <a class="doi-link" href="https://doi.org/10.1038/nature11906" target="_blank">DOI: 10.1038/nature11906</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>食認知化学 第12回デモ資料 ／ 2026年7月</p>
+  <p style="margin-top:.3rem;">本ページの内容は掲載論文（各 DOI リンク参照）に基づく。</p>
+</footer>
+
+</body>
+</html>
